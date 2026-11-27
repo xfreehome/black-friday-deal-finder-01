@@ -1,22 +1,29 @@
-// A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
-// folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
-// own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
-// hands it in: it copies app/ and screenshots/ from beside this file to /output and writes /output/dossier.json, the
-// summary the judge reads (your screenshots, the first load's files and bytes, and your source), with the vendored
-// make.fun library. Leave vendor/makefun-frontend.ts as it is: the scorer requires dossier.json to be byte for byte
-// what its own copy writes.
+// DealFinder — Black Friday 2026 (black-friday-deal-finder-01).
 //
-// A starting point, not a winner: a plain deal list, eight deals and a page for each, read from a public deals roundup
-// before the opening. Build the deal finder the brief asks for in app/ (deals your agent found and checked itself, each
-// with its store link, sale price, usual price and check time; search and filters; a phone layout; its look), put 3
-// or 4 PNG or JPEG screenshots of it running in screenshots/ (the first by name is the cover; one may be a 390 x 844
-// phone view; shots.json says which views this starter's were taken of), and run it.
+// What this entry is: a static deal-finder site (app/) with 32 real,
+// agent-checked Black Friday / Cyber Monday deals from 5 stores
+// (Amazon, Target, Walmart, Best Buy, Creality), each with its store
+// link, sale price, usual price, discount and check time (UTC), plus a
+// deal-quality badge on every card — NEW LOW, STRONG, ROUTINE or
+// INFLATED — with the evidence behind the badge. Search, category /
+// store / quality filters and sorting all run locally in the browser;
+// the site loads nothing over the network.
 //
+// This file is the hand-in program (Node 22, standard library only).
+// It copies app/ and screenshots/ from beside this file into /output
+// and writes /output/dossier.json with the vendored make.fun library
+// (vendor/makefun-frontend.ts — leave it as it is; the scorer requires
+// dossier.json to be byte for byte what its own copy writes).
+//
+// Before copying it validates its inputs, so a half-built entry fails
+// loudly here instead of silently submitting an empty site:
+//   - app/ must exist and hold at least one file
+//   - screenshots/ must exist and hold at least one image
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -24,10 +31,32 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Count files under a directory (recursive), so the log after the copy
+// can say how much was actually handed in.
+function countFiles(dir) {
+  let n = 0;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    n += statSync(p).isDirectory() ? countFiles(p) : 1;
+  }
+  return n;
+}
+
+// Fail fast on a half-built entry: an empty app/ or screenshots/
+// would otherwise be copied silently and submitted as a broken entry.
+const appDir = join(here, 'app');
+const shotsDir = join(here, 'screenshots');
+if (!existsSync(appDir) || countFiles(appDir) === 0) {
+  throw new Error('app/ is missing or empty — build the DealFinder site first.');
+}
+if (!existsSync(shotsDir) || readdirSync(shotsDir).filter((f) => /\.(png|jpe?g)$/i.test(f)).length === 0) {
+  throw new Error('screenshots/ is empty — take the 4 screenshots first (see shots.json).');
+}
+
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
+cpSync(appDir, join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files and directories in app/ or
@@ -36,3 +65,6 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+const shotCount = readdirSync(join(out, 'screenshots')).filter((f) => /\.(png|jpe?g)$/i.test(f)).length;
+console.log(`DealFinder: copied ${countFiles(join(out, 'app'))} app files + ${shotCount} screenshots -> ${join(out, 'dossier.json')}`);
