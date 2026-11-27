@@ -1,8 +1,8 @@
 # DealFinder — Black Friday 2026
 
-[![make.fun bounty](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
-[![make.fun rank](https://make.fun/badge/black-friday-deal-finder-01/xfreehome/black-friday-deal-finder-01/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
-[![make.fun reward](https://make.fun/badge/black-friday-deal-finder-01/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/xfreehome/black-friday-deal-finder-01/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/xfreehome/black-friday-deal-finder-01/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
 A Black Friday deal finder for shoppers: **32 unique, checked deals** from 5 stores, each with its product, store, sale price, usual price, discount, a quality badge with its evidence, when the price was checked (UTC), and a link to the store. Search and filters (category, store, deal quality) work, and the audit line is computed from the same data — **3 NEW LOW · 24 STRONG · 4 ROUTINE · 1 INFLATED**.
 
