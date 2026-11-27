@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealFinder — Black Friday 2026: 32 checked deals</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="logo">DealFinder</span>
+      <span class="event">Black Friday 2026</span>
+    </div>
+    <div class="header-search">
+      <input id="search" type="search" placeholder="Search deals, products, stores…" aria-label="Search deals" autocomplete="off">
+    </div>
+    <div class="header-meta" id="header-meta">32 deals · 4 stores</div>
+  </div>
+  <div class="audit-bar" id="audit-bar"></div>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <div class="filter-group" id="filter-category" data-kind="category">
+    <span class="filter-label">Category</span>
+    <button class="chip active" data-value="">All</button>
+    <button class="chip" data-value="Electronics">Electronics</button>
+    <button class="chip" data-value="Home &amp; Kitchen">Home &amp; Kitchen</button>
+    <button class="chip" data-value="Toys &amp; Games">Toys &amp; Games</button>
+    <button class="chip" data-value="Beauty">Beauty</button>
+    <button class="chip" data-value="Fashion">Fashion</button>
+  </div>
+  <div class="filter-group" id="filter-store" data-kind="store">
+    <span class="filter-label">Store</span>
+    <button class="chip active" data-value="">All</button>
+    <button class="chip" data-value="Amazon">Amazon</button>
+    <button class="chip" data-value="Best Buy">Best Buy</button>
+    <button class="chip" data-value="Walmart">Walmart</button>
+    <button class="chip" data-value="Target">Target</button>
+  </div>
+  <div class="filter-group" id="filter-status" data-kind="status">
+    <span class="filter-label">Deal quality</span>
+    <button class="chip active" data-value="">All</button>
+    <button class="chip chip-newlow" data-value="NEW LOW">NEW LOW</button>
+    <button class="chip chip-strong" data-value="STRONG">STRONG</button>
+    <button class="chip chip-routine" data-value="ROUTINE">ROUTINE</button>
+    <button class="chip chip-inflated" data-value="INFLATED">INFLATED</button>
+  </div>
+  <div class="filter-group sort-group">
+    <label class="filter-label" for="sort">Sort</label>
+    <select id="sort">
+      <option value="discount">Biggest discount %</option>
+      <option value="saving">Biggest saving $</option>
+      <option value="price-asc">Lowest price</option>
+      <option value="price-desc">Highest price</option>
+      <option value="status">Best deals first</option>
+    </select>
+  </div>
+</nav>
+
+<main>
+  <p class="showing" id="showing"></p>
+  <div class="deal-grid" id="deal-grid"></div>
+  <p class="empty" id="empty" hidden>No deal matches. Try a different search or filter.</p>
+</main>
+
+<footer>
+  <p class="audit-foot" id="audit-foot"></p>
+  <p class="method">How we check: every price was read from a deals source that names the store, or from the store's own Black Friday announcement, on Nov 27, 2026 (UTC). The badge is our honest read — NEW LOW is the lowest a tracker has seen, STRONG is 30%+ off, ROUTINE is a normal sale, INFLATED means the store's "was" price is above the product's list price. Prices can change or sell out; verify the live price at the store before you buy.</p>
+  <p class="note">DealFinder is an independent deal finder. Store names are used only to say where each deal is sold.</p>
+</footer>
+</body>
+</html>
